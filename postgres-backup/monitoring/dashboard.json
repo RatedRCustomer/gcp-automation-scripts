@@ -1,0 +1,181 @@
+{
+    "displayName": "PostgreSQL Backup Monitoring",
+    "mosaicLayout": {
+        "columns": 12,
+        "tiles": [
+            {
+                "width": 6,
+                "height": 4,
+                "widget": {
+                    "title": "Backup Executions (Success vs Error)",
+                    "xyChart": {
+                        "dataSets": [
+                            {
+                                "timeSeriesQuery": {
+                                    "timeSeriesFilter": {
+                                        "filter": "resource.type=\"cloud_function\" AND metric.type=\"cloudfunctions.googleapis.com/function/execution_count\" AND metric.labels.status=\"ok\"",
+                                        "aggregation": {
+                                            "alignmentPeriod": "3600s",
+                                            "perSeriesAligner": "ALIGN_SUM",
+                                            "crossSeriesReducer": "REDUCE_SUM"
+                                        }
+                                    }
+                                },
+                                "plotType": "LINE",
+                                "legendTemplate": "Success"
+                            },
+                            {
+                                "timeSeriesQuery": {
+                                    "timeSeriesFilter": {
+                                        "filter": "resource.type=\"cloud_function\" AND metric.type=\"cloudfunctions.googleapis.com/function/execution_count\" AND metric.labels.status!=\"ok\"",
+                                        "aggregation": {
+                                            "alignmentPeriod": "3600s",
+                                            "perSeriesAligner": "ALIGN_SUM",
+                                            "crossSeriesReducer": "REDUCE_SUM"
+                                        }
+                                    }
+                                },
+                                "plotType": "LINE",
+                                "legendTemplate": "Error"
+                            }
+                        ],
+                        "yAxis": {
+                            "label": "Executions",
+                            "scale": "LINEAR"
+                        }
+                    }
+                }
+            },
+            {
+                "xPos": 6,
+                "width": 6,
+                "height": 4,
+                "widget": {
+                    "title": "Backup Execution Time",
+                    "xyChart": {
+                        "dataSets": [
+                            {
+                                "timeSeriesQuery": {
+                                    "timeSeriesFilter": {
+                                        "filter": "resource.type=\"cloud_function\" AND metric.type=\"cloudfunctions.googleapis.com/function/execution_times\"",
+                                        "aggregation": {
+                                            "alignmentPeriod": "3600s",
+                                            "perSeriesAligner": "ALIGN_PERCENTILE_99",
+                                            "crossSeriesReducer": "REDUCE_MAX"
+                                        }
+                                    }
+                                },
+                                "plotType": "LINE",
+                                "legendTemplate": "p99 Duration"
+                            },
+                            {
+                                "timeSeriesQuery": {
+                                    "timeSeriesFilter": {
+                                        "filter": "resource.type=\"cloud_function\" AND metric.type=\"cloudfunctions.googleapis.com/function/execution_times\"",
+                                        "aggregation": {
+                                            "alignmentPeriod": "3600s",
+                                            "perSeriesAligner": "ALIGN_MEAN",
+                                            "crossSeriesReducer": "REDUCE_MEAN"
+                                        }
+                                    }
+                                },
+                                "plotType": "LINE",
+                                "legendTemplate": "Mean Duration"
+                            }
+                        ],
+                        "yAxis": {
+                            "label": "Duration (ns)",
+                            "scale": "LINEAR"
+                        }
+                    }
+                }
+            },
+            {
+                "yPos": 4,
+                "width": 4,
+                "height": 4,
+                "widget": {
+                    "title": "Last 24h Status",
+                    "scorecard": {
+                        "timeSeriesQuery": {
+                            "timeSeriesFilter": {
+                                "filter": "resource.type=\"cloud_function\" AND metric.type=\"cloudfunctions.googleapis.com/function/execution_count\" AND metric.labels.status=\"ok\"",
+                                "aggregation": {
+                                    "alignmentPeriod": "86400s",
+                                    "perSeriesAligner": "ALIGN_SUM",
+                                    "crossSeriesReducer": "REDUCE_SUM"
+                                }
+                            }
+                        },
+                        "thresholds": []
+                    }
+                }
+            },
+            {
+                "xPos": 4,
+                "yPos": 4,
+                "width": 4,
+                "height": 4,
+                "widget": {
+                    "title": "Errors (Last 7 Days)",
+                    "scorecard": {
+                        "timeSeriesQuery": {
+                            "timeSeriesFilter": {
+                                "filter": "resource.type=\"cloud_function\" AND metric.type=\"cloudfunctions.googleapis.com/function/execution_count\" AND metric.labels.status!=\"ok\"",
+                                "aggregation": {
+                                    "alignmentPeriod": "604800s",
+                                    "perSeriesAligner": "ALIGN_SUM",
+                                    "crossSeriesReducer": "REDUCE_SUM"
+                                }
+                            }
+                        },
+                        "thresholds": []
+                    }
+                }
+            },
+            {
+                "xPos": 8,
+                "yPos": 4,
+                "width": 4,
+                "height": 4,
+                "widget": {
+                    "title": "Memory Usage",
+                    "xyChart": {
+                        "dataSets": [
+                            {
+                                "timeSeriesQuery": {
+                                    "timeSeriesFilter": {
+                                        "filter": "resource.type=\"cloud_function\" AND metric.type=\"cloudfunctions.googleapis.com/function/user_memory_bytes\"",
+                                        "aggregation": {
+                                            "alignmentPeriod": "3600s",
+                                            "perSeriesAligner": "ALIGN_MAX",
+                                            "crossSeriesReducer": "REDUCE_MAX"
+                                        }
+                                    }
+                                },
+                                "plotType": "LINE",
+                                "legendTemplate": "Max Memory"
+                            }
+                        ],
+                        "yAxis": {
+                            "label": "Bytes",
+                            "scale": "LINEAR"
+                        }
+                    }
+                }
+            },
+            {
+                "yPos": 8,
+                "width": 12,
+                "height": 4,
+                "widget": {
+                    "title": "Cloud Function Logs",
+                    "logsPanel": {
+                        "filter": "resource.type=\"cloud_function\" AND resource.labels.function_name=~\"postgres-backup\"",
+                        "resourceNames": []
+                    }
+                }
+            }
+        ]
+    }
+}

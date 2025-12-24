@@ -1,0 +1,16 @@
+# GCP PostgreSQL Backup Cloud Function Dependencies
+
+# Google Cloud Storage for backup file operations
+google-cloud-storage>=2.10.0
+
+# Google API client for Cloud SQL Admin API
+google-api-python-client>=2.100.0
+
+# Google Cloud Secret Manager for secure config
+google-cloud-secret-manager>=2.16.0
+
+# HTTP requests for Google Chat webhook notifications
+requests>=2.31.0
+
+# Functions framework for local testing
+functions-framework>=3.4.0
